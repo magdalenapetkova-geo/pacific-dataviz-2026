@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Pacific is Changing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <section class="first" id="hero">
+    <svg class="waves" viewBox="0 0 1440 300" preserveAspectRatio="none">
+        <path
+            class="wave wave-one"
+            d="M0,170 C180,80 360,260 540,170 C720,80 900,260 1080,170 C1260,80 1350,180 1440,130">
+        </path>
+        <path
+            class="wave wave-two"
+            d="M0,210 C180,120 360,300 540,210 C720,120 900,260 1080,210 C1260,120 1350,220 1440,170">
+        </path>
+        <path
+            class="wave wave-three"
+            d="M0,250 C180,160 360,340 540,250 C720,160 900,340 1080,250 C1260,160 1350,260 1440,210">
+        </path>
+    </svg>
+    <div class="hero-title">
+        <h1>
+            The Pacific is changing.
+        </h1>
+        <h2>
+            Can <span>YOU</span> change what comes next?
+        </h2>
+    </div>
+    <div class="scroll-indicator">
+        <span>SCROLL TO EXPLORE</span>
+        <div class="arrow">
+            ↓
+        </div>
+    </div>
+</section>
+<section class="ocean-section" id="ocean">
+        <div class="ocean-content">
+            <p class="section-label">01 — You should be aware of the change first</p>
+            <h2>How much has climate change affected the Pacific?</h2>
+            <p class="section-intro">
+                Across the Pacific, island communities are especially vulnerable to rising sea levels 
+                as many of the islands are low-lying. Since glaciers and ice sheets melt due to climate change,
+                more water enters the ocean, causing sea levels to rise and threatening the environments and the
+                resources these communities depend on.
+            </p>
+            <div class="chart-container">
+                <div class="chart-header">
+                    <span>SEA LEVEL CHANGE</span>
+                    <p id="source1">*The data comes from the Pacific Data Hub’s .Stat Explorer (Sea level anomalies) and it is compiled with Excel</p>
+                    <span>1993 — PRESENT</span>
+                </div>
+                <div id="bar-chart"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="emissions-section" id="emissions">
+    <div class="emissions-content">
+        <p class="section-label">
+            02 — You should know what is driving climate change mostly?
+        </p>
+        <h2>
+            What is driving climate change?
+        </h2>
+        <p class="section-intro">
+            A major part of the problem is the energy we use.
+            The burning of fossil fuels releases greenhouse gases
+            into the atmosphere. These gases trap heat and intensify
+            the warming of our planet. But emissions are not the same
+            everywhere — and neither is the responsibility.
+        </p>
+        <div class="emissions-chart-container">
+            <div class="emissions-chart-header">
+    <span>GREENHOUSE GAS EMISSIONS PER CAPITA</span>
+    <p id="source1">*The data comes from .Stat Explorer (Greenhouse gaz emission per capita)</p>
+    <div class="year-timeline">
+        <span class="timeline-year">1970</span>
+        <input
+            type="range"
+            id="year-slider"
+            min="1970"
+            max="2024"
+            value="2024"
+            step="1"
+        >
+        <span class="timeline-year">2024</span>
+        <span id="selected-year">2024</span>
+    </div>
+</div>
+            <div id="emissions-chart"></div>
+        </div>
+    </div>
+</section>
+<section class="energy-intro">
+    <div class="energy-intro-content">
+        <div class="section-number">
+    03 — Energy is also part of the solution
+</div>
+<h2 class="energy-title">
+    How can energy become part of the solution?
+</h2>
+<p class="energy-intro-text">
+    Renewable energy can help slow the processes behind rising sea levels. 
+    Solar, wind, geothermal power, etc. produce electricity without relying on 
+    fossil fuels, helping to limit further warming of the oceans and reduce 
+    ice loss from land over time. This is particularly crucial for the Pacific 
+    nations, where rising sea levels threaten low-lying islands, coastlines
+     and the communities that depend on them.
+
+</p>
+        <div class="energy-comparison">
+            <div class="energy-group nonrenewable">
+                <h3>NON-RENEWABLE ENERGY</h3>
+                <div class="energy-items">
+                    <span>Natural gas</span>
+                    <span>Nuclear</span>
+                    <span>Coal</span>
+                    <span>Fossil fuel oil</span>
+                    <span>Peat</span>
+                </div>
+            </div>
+            <div class="energy-arrow">
+                →
+            </div>
+            <div class="energy-group renewable">
+                <h3>RENEWABLE ENERGY</h3>
+                <div class="energy-items">
+                    <span>Biogas</span>
+                    <span>Geothermal energy</span>
+                    <span>Liquid biofuels</span>
+                    <span>Onshore wind energy</span>
+                    <span>Renewable hydropower</span>
+                    <span>Solar photovoltaic</span>
+                    <span>Solid biofuels</span>
+                </div>
+            </div>
+        </div>
+        <p class="energy-text">
+            Around the world, renewable energy is becoming a larger part
+            of the energy mix. Pacific Island countries are moving in the
+            same direction — but the transition is far from complete.<br>
+            So what would happen if <b>YOU</b> could shape that transition yourself?
+        </p>
+        <div class="energy-game-intro">
+            <h3 id="energy-goal">
+            Your goal is to build a cleaner energy future for the Pacific.
+            </h3>
+        </div>
+    </div>
+</section>
+        <section class="energy-game" id="energy-game">
+
+            <div class="game-content">
+
+                <p class="section-label">
+                    STEP 1 — EXPLORE          *The data comes from .Stat Explorer (Power generation)
+                </p>
+
+                <h2>
+                    Explore the Pacific
+                </h2>
+
+                <p class="game-intro-text">
+                    Click on an island to see its current energy mix.
+                </p>
+
+                <div class="pacific-map-container">
+<div class="game-panel" id="game-panel">
+
+    <div class="game-panel-header">
+        <span class="panel-label">YOUR PACIFIC</span>
+        <span class="panel-status" id="game-status">
+            GAME MODE
+        </span>
+    </div>
+    <div class="game-instructions">
+
+    <div class="instruction">
+        <span>01</span>
+        <div>
+            <strong>Choose an island</strong>
+            <p>Click any island on the map.</p>
+        </div>
+    </div>
+
+    <div class="instruction">
+        <span>02</span>
+        <div>
+            <strong>Choose an energy source</strong>
+            <p>Click an energy source to invest your credits.</p>
+        </div>
+    </div>
+
+    <div class="instruction">
+        <span>03</span>
+        <div>
+            <strong>Build your Pacific</strong>
+            <p>Spend your credits across as many islands as you want.</p>
+        </div>
+    </div>
+
+</div>
+
+    <div class="credits-box">
+
+        <span class="credits-label">
+            CREDITS LEFT
+        </span>
+
+        <div class="credits-number">
+            <span id="credits-left">100</span>
+        </div>
+
+        <div class="credits-progress">
+            <div
+                class="credits-progress-fill"
+                id="credits-progress"
+            ></div>
+        </div>
+
+    </div>
+
+
+    <div class="energy-options">
+
+        <p class="panel-section-title">
+            INVEST IN RENEWABLE ENERGY
+        </p>
+
+        <button
+            class="energy-option"
+            data-energy="solar"
+            data-cost="5"
+        >
+            <span>Solar photovoltaic</span>
+            <strong>5 credits</strong>
+        </button>
+
+        <button
+            class="energy-option"
+            data-energy="hydro"
+            data-cost="5"
+        >
+            <span>Renewable hydropower</span>
+            <strong>5 credits</strong>
+        </button>
+
+        <button
+            class="energy-option"
+            data-energy="wind"
+            data-cost="10"
+        >
+            <span>Wind energy</span>
+            <strong>10 credits</strong>
+        </button>
+
+        <button
+            class="energy-option"
+            data-energy="geothermal"
+            data-cost="15"
+        >
+            <span>Geothermal energy</span>
+            <strong>15 credits</strong>
+        </button>
+
+    </div>
+
+
+    <div class="selected-island">
+
+        <span class="panel-section-title">
+            SELECTED ISLAND
+        </span>
+
+        <div id="selected-island-name">
+            None
+        </div>
+
+        <p id="selected-island-hint">
+    Choose an energy source to invest.
+        </p>
+
+    </div>
+
+
+    <div class="investment-summary">
+
+        <span class="panel-section-title">
+            YOUR INVESTMENTS
+        </span>
+
+        <div id="investment-list">
+            No investments yet.
+        </div>
+
+    </div>
+
+
+    <button
+        class="impact-button"
+        id="see-impact"
+        disabled
+    >
+        SEE THE IMPACT
+        <span>→</span>
+    </button>
+<div class="impact-summary" id="impact-summary">
+
+    <div class="impact-summary-header">
+        <span class="panel-section-title">
+            YOUR PACIFIC IMPACT
+        </span>
+
+        <div
+            class="impact-percentage"
+            id="impact-percentage"
+        >
+            +0%
+        </div>
+        <div class="impact-explanation" id="impact-explanation">
+    Your choices created a positive environmental impact.
+</div>
+    </div>
+
+
+    <div class="impact-total">
+
+        <span class="impact-label">
+            TOTAL CREDITS INVESTED
+        </span>
+
+        <strong id="total-invested">
+            0
+        </strong>
+
+    </div>
+    <div class="impact-breakdown">
+
+        <div class="impact-item">
+            <span>Solar photovoltaic</span>
+            <strong id="impact-solar">0</strong>
+        </div>
+
+        <div class="impact-item">
+            <span>Wind energy</span>
+            <strong id="impact-wind">0</strong>
+        </div>
+
+        <div class="impact-item">
+            <span>Geothermal energy</span>
+            <strong id="impact-geothermal">0</strong>
+        </div>
+
+        <div class="impact-item">
+            <span>Renewable hydropower</span>
+            <strong id="impact-hydro">0</strong>
+        </div>
+    </div>
+    <button
+        class="back-to-game"
+        id="back-to-game"
+    >
+        BACK TO GAME
+        <span>←</span>
+    </button>
+</div>
+</div>
+    <div class="pacific-map">
+        <svg
+            class="pacific-svg"
+            viewBox="870 350 600 315"
+            preserveAspectRatio="xMidYMid meet"
+            xmlns="http://www.w3.org/2000/svg"
+        >
+            <g
+                fill="#ececec"
+                stroke="black"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width=".1"
+            >
+
+                <path d="M1028.7 552.6l-1.6 0.7-2.5-2.5-2.5-4.2-1.2-4.9 0.8-0.6 0.6 1.9 1.8 1.5 2.7 4.1 2.7 2.2-0.8 1.8z m-22.3-8.7l-3 0.5-0.9 1.8-3.1 1.6-3 1.6-3-0.1-4.7-1.8-3.3-1.9 0.5-2 5.1 1 3.2-0.5 0.8-3.1 0.8-0.2 0.6 3.4 3.3-0.5 1.6-2.2 3.2-2.3-0.6-3.8 3.4-0.2 1.2 1.1-0.2 3.6-1.9 4z m-62.7 23.7l-0.2-21.2-0.1-21.2 9.9 4.5 10.7 3.7 3.9 3.3 3.2 3.3 0.9 3.8 9.6 4 1.4 3.5-5.3 0.7 1.3 4.3 5.1 4.3 3.7 6.9 3.3-0.2-0.3 2.8 4.5 1.1-1.8 1.3 6.1 2.7-0.6 1.9-3.8 0.4-1.4-1.6-4.9-0.8-5.8-1-4.4-4.1-3.3-3.6-3-5.7-7.5-2.8-4.8 1.8-3.5 2.2 0.8 4.8-4.5 2.2-3.2-1.1-6-0.2z m69.4-30.1l-1.8 1.8-1.1-3.9-1.4-2.5-2.6-2.1-3.2-2.8-4.2-1.9 1.6-1.6 3.1 1.8 2 1.5 2.4 1.5 2.3 2.8 2.2 2 0.7 3.4z" id="PG" name="Papua New Guinea"/>
+
+                <path d="M1219.2 601l-0.8 0.7-0.4-0.3 1.2-0.4z" id="AS" name="American Samoa"/>
+
+                <path d="M1155.4 631.3l0.6 0.3 0.1 0.3-0.5 0.2-0.6-0.3-0.6 0.3-0.6 0.7-0.5 0 0.2-0.6 0.4 0.1 0.4-0.6 1.1-0.4z m5.6-6.3l0.2 0.5-0.3 0.4-0.4-0.9 0.5 0z m-3-1.4l-0.2-0.4 0.4-0.3 0.1 0.4-0.3 0.3z m-2.8-2.5l0.1 0.4 0.3 0.2 0.6 0.7 0.7 0.4 0.1 0.4-0.2 0.5 0.4 0.7-0.3 0.3 0.2 0.4 0.4 0.5-0.2 0.3-1.2 0.3-0.3-0.2-0.7 0.3-0.7 0.6-1.5 0.2-0.4-0.3-1.3-0.4-0.7-0.1-0.8-0.3-0.4-1 0.2-0.6 0.5-0.2 0-0.5 0.4-0.1-0.2-0.6 0.4-0.4 1-0.9 0.2 0 0.8-0.4 0.7 0.2 0.6-0.4 0.6 0 0.3-0.3 0.4 0.3z m6.5 0.2l-0.2-0.9 0.4 0-0.2 0.9z m3.1-2.5l-0.3-0.4 0.5-0.5 0.1 0.7-0.3 0.2z m1.1-0.9l-0.7 0.5 0-1 0.5-0.6 0.3 0 0.2 0.6-0.3 0.5z m-1.1-4.1l-1 1.5-0.8 0.5-0.2 0.6-0.5 0.5 0.3 0.3 0.5-0.3 0.5-0.7 0.8-0.6 0.6 0-0.5 0.8 0.1 0.6-0.1 0.3-0.4-0.3-0.9 0.2-0.3 0.2-1.7 0.2 0.3-0.5-0.5-0.3-0.5 0.2-0.3 0.4-0.5 0.3-0.1 0.6-0.8-0.4-0.3 0.3-0.2 0.5-0.5 0.1-0.2-0.6-0.4-0.8-0.5 0.2-0.1-0.3 0.3-0.4 0.2-0.6 0.6 0.4 1-0.8 0.5-0.3-0.1-0.2 0.8-0.1 1.1-0.4 0.5 0.1 0.4-0.2 0.5-0.8 0.4 0.1 1.2-0.6 0.1 0.3 0.7 0z" id="FJ" name="Fiji"/>
+
+                <path d="M1150.8 555.7l-0.2 0.3-0.4-0.3 0.4-0.4 0.2 0.4z m-27.8-10.8l0.5 0.1 0.3 0.5-0.2 0.6-0.6 0-0.4-0.8 0.4-0.4z" id="FM" name="Federated States of Micronesia"/>
+
+                <path d="M972.5 510.7l-1.3 1.5 1 1.6-1.5 0.2-0.1-0.2 0-1 0.7-0.5 0.3-0.8 0.7 0.2-0.3 0.6-0.5 0.4z" id="GU" name="Guam"/>
+
+                <path d="M1125.7 514.8l1.9 1.5-1.1 0-0.8-0.4 0-0.1z" id="MH" name="Marshall Islands"/>
+
+                <path d="M1093.6 655.2l-0.3 0.5-0.5-0.2 0.1-0.5 0.4-0.1 0.3 0.3z m2.6-7.9l0.2 0.5 0.7-0.2-0.1 1.3-0.5 0.2-0.9-0.5-0.2-1.3 0.8 0z m-3.7-4.3l-0.1 0.4 0 0.8 0.6 0.2 0.2 0.9-0.1 0.5-0.5 0.1-0.3-0.5-0.7-0.1-0.4-0.5 0.1-0.5 0.2-0.2 0.4-0.7-0.2-0.4 0.3-0.3 0.5 0.3z m-18.4-4.1l0.9 1 0.4 0.3 0.4-0.3 1 0.4 0.4 0.6 0.8 0.5 0.6 0.7 1.3 1 0.9 0.2 0.3 0.7 0.3 0.4 0.4 0.1 0 0.7 0.7 0.5 0.4 0.5 0.1 0.4 0.7 0.2 0.5 0.5 0.4 0 0.8 0.6 0.9 0.8 1 0.7 0.9 1.1 0.6 0.3 0.6 0.6 0.5 0.2 0.3 0.2 0.2 0.5 0.3 0.5-0.1 0.6-0.6 0.4-0.1-0.3-0.6 0.4-0.8-0.8-0.9 0.1-1-0.9-0.3 0-0.5-0.5-0.1-0.8-1.1-0.2-0.3-0.4-0.3 0-0.5-0.8-0.3 0.2-1-0.6-0.2-0.4-0.3 0.1-0.6-0.3-0.2-0.4-0.5-0.2-0.3-0.6-0.7-0.6-0.4-0.1-0.4-0.7-0.1-0.4-0.5-0.3-0.4-0.6 0-0.2-0.8-0.4-0.8-0.8-0.1-0.4-0.3-0.8-0.6-0.4-0.1-0.6 0-0.6-0.2-0.2-0.5 0-0.2-0.3 0.3-0.7-0.2-0.4z" id="NC" name="New Caledonia"/>
+
+                <path d="M1092.4 514.8l-0.2 0 0-0.3 0.2 0 0 0.3z" id="NR" name="Nauru"/>
+
+                <path d="M950.2 504.9l-0.4 1.1-0.4 0.4-0.2-0.7 0.5-0.9 0.5 0.1z" id="PW" name="Palau"/>
+
+                <path d="M1091.3 583.6l0.4 0.2-0.1 0.4-0.4 0.2-0.4-0.5 0.5-0.3z m-38.9-0.6l0.2 0 1.2 0.8 0.6 0.3 0.9 0.7-0.4 0.5-0.6-0.4-0.1-0.4-0.4-0.2-0.4-0.4-0.3 0.1-0.9-0.4-0.3-0.4 0.5-0.2z m34.4-5.5l0.5 0.1-0.1 0.4-0.4 0.3-0.7 0-0.5 0.4-0.5-0.1-0.1-0.4 0.5 0 0.3-0.6 1-0.1z m-27-2.8l0.4-0.1 0.6 0.3 1.3 1 0.6 0.3 0.7 0 0.3 0.2 0.6-0.1 0.2 0.3 0.4 0.8 0.3 0.3 0.1 0.6-0.8 0.4-0.8-0.4-0.3 0.1-1-0.3-0.2-0.4-1.3-0.7 0.1-0.4-0.2-0.5 0-0.4-1.3-0.4 0.3-0.6z m0.6-5.2l0.7 1.2 0.1 1-1-0.7 0-0.2 0-0.8 0.2-0.5z m-8.5 0.1l0.6-0.1 0.4 0.1 1.4-0.1 0.6 0.4 0.2 0.4 0.5 0.1 0.4 0.4 0.1 0.5 0.6 0.2 0.2 0.9-1 0.5-0.8-0.3-0.4 0-0.7-0.5-1.1 0-1.6-0.1-0.7-0.6-0.4-0.9-0.3-0.4 0.1-1.4 0.6-0.3 0.4 0.2 0.9 1z m2.6-1.9l-0.2 0.3-0.4-0.4 0.2-0.4 0.4 0.5z m-1.4-0.9l0.6 0.1 0.3 0.3-0.3 0.4-0.4-0.3-0.4 0 0.2-0.5z m-5.8-0.1l0.3 0.2-0.1 0.5-0.4 0.2-0.3-0.4 0.5-0.5z m-8.8-1.8l0.2 0.6-0.9-0.4 0.4-0.3 0.3 0.1z m3.5 0.8l-0.3-0.2 0.4-0.7 0.1 0.7-0.2 0.2z m-1.1-1.9l0.6-0.1 0.1 0.3-0.2 0.8-0.5 0.5-0.4-0.1-0.4-0.5 0.1-0.5 0.4-0.5 0.3 0.1z m-3.6 0.2l-0.6 0.3-0.4-0.3 0.8-1 0.4 0.5-0.2 0.5z m13-0.6l-0.1 0.3-0.6-0.4 0.2-0.5 0.4 0.1 0.1 0.5z m6.6-0.8l0.4 0.8 0.7 0.8 0 0.4-0.3 0.2 0 0.8 0.4 0.1 0.2 0.4 0.5 0.4 0.3 1.2 0.7 1.9 0.3 0.5 0.1 0.7-0.5-0.2-0.4-0.9-0.3-0.4-0.2-0.9-1-0.5-0.3-0.4-0.9-0.3-1-0.3-0.7-0.2-1 0.4-0.3-0.1-0.4-0.6-0.7 0-0.4 0.6 0.3 0.3-0.4 0.3 0.3z m-18.1-1.1l0.1 0.4 0.5-0.1 0.5 0.7 0.4 1-0.1 0.6-1.2-0.5-0.6-0.5 0.3-0.2-0.3-0.8-0.2-0.1-1.1 0.1-0.3 0.4-0.4-0.2 0-0.6 0.5-0.2 0.1-0.3 0.3-0.7 0.7-0.5 0.4 0.3 0.2 0.4 0.2 0.8z m-6 0l-0.3-0.8 0.4-0.1-0.1 0.9z m3.4-0.5l-0.8 0.1-0.3-0.2-0.3-0.7 0.3-0.7 0.5-0.2 0.6 0.7 0 1z m-3.3-3.5l0.4 0.6 0.7 0.4 0 0.3-0.8 1.1-0.3-0.4 0-0.4-0.5-0.6-0.1-0.6 0.6-0.4z m11.4 0.1l0.1-0.1 0.8 0.4 0.6 0.7 0.7 0.4 0 0.2 0.6 0.5 1.8 0.5 0.1 0.3 1.3 1 1.1 0.9-0.3 0.4 0.4 0.6-0.2 0.4-1.2-1.2-0.4-0.1-0.5-0.3-0.7-0.2-0.1-0.2-0.6-0.3-1.6-1.1-0.5-0.3-0.9-1-0.6-0.5 0-0.5-0.7-0.6-0.1-0.3 0.9 0.4z m-4.6-0.8l-0.7-0.1 0.3-0.4 0.4 0.5z m-11.3-2.9l0.2 0.5-0.7 0.2-0.4-0.3 0.5-0.7 0.4 0.3z m4.4-2.4l0.3 0 0.5 0.6 0.9 0.6 0.9 0.4 0.4 0.6 0.2 0.9 0.7 0.6 0.2 0.3 0.7 0.3 0.5 0 0 0.4-0.4 0.3-0.6-0.1-0.8-0.4-0.6-0.1-0.2-0.4-0.8-0.4-0.7-0.9-0.6-1.1-0.6-0.3-0.7-0.7-0.1-0.5 0.2-0.4 0.6 0.3z" id="SB" name="Solomon Islands"/>
+
+                <path d="M1250.3 545.6l0.4-0.1 0.7 0.6-0.2 0.5-0.3-0.4-0.6-0.2 0-0.4z m8.8-16.3l-0.6 0.3-0.3-0.2 0.5-0.4 0.4 0.3z" id="TO" name="Tonga"/>
+
+                <path d="M1161.7 557.8 C1162.0 557.5 1162.6 557.5 1162.9 557.8 C1163.1 558.1 1162.8 558.5 1162.3 558.6 C1161.8 558.5 1161.5 558.1 1161.7 557.8 Z" id="TV" name="Tuvalu"/>
+
+                <path d="M1106.9 639.9l-0.6-0.2 0.2-0.4 0.4-0.1 0.4 0.4-0.4 0.3z m-2.1-3.9l-0.5 0-0.8-1 0.2-1 0.6 0 0 0.8 0.8 0.5-0.3 0.7z m-1.3-5.9l0.5 0.2-0.3 0.4 0.6 0.5 0 0.4-0.5 0.1-0.8-0.3-0.6-0.4 0-0.4 0-0.8 0.3-0.4 0.6 0.1 0.2 0.6z m-4.6-7.7l0.7 0 0.3 0.6 0.4 0.4-0.3 0.6-0.8 0.2-0.4-0.3-0.2-0.5-0.6-0.3 0.7-0.8 0.2 0.1z m-0.7-6.3l0.3 0.6 0.4 0.1 0.3 0.5 0.6 0.1-0.1 0.4-0.7-0.4-0.6 0.3-0.3-0.1-0.3-0.7 0.2-0.8 0.2 0z m0.8-1.7l-0.2 0.1-0.8 0.2-0.7-0.3-0.5-0.4 0-0.3 0.8-0.2 0.6-0.7 0.3 1 0.5 0.4 0 0.2z m-5-1.4l1 0.8 0.8 0.7 0.5 0.8-0.6 0.6-0.4-0.3-0.4 0-0.5 0.5-0.3-0.1-0.1-0.7-0.3-0.6 0-1.1-0.3-0.5-0.5 0.3-0.5-0.5 0.2-0.6 0-0.7 0.3-0.2 0.6 0.3 0.5 1.3z m-1.1-2.4l-0.2 0.1-0.7-0.5 0.3-0.3 0.6 0.1 0 0.6z m5.6 1.7l-0.2-0.2-0.3-2 0.4-0.3 0.4 1.6 0 0.6-0.3 0.3z m-2-3.4l-0.7 0.1-0.3-0.4 0.7-0.7 1-0.3-0.3 1-0.4 0.3z m1.9-0.7l-0.3-0.1 0-1.3-0.2-1.4 0.3 0.2 0.1 1.3 0.1 0.3 0 1z m-7.8-1.3l0.6-0.1 0.3-0.3 0-0.8 0.3-0.4 0.3 0.1-0.1 0.4 0.2 0.9 0.3 0.1 0.2 1-0.1 0.2 0.1 0.5 0.3 0.5-0.4 0.2-0.4 0.4-0.9 0-0.9 0.5-0.9-1.8 0.2-0.8-0.4-2-0.3-0.8 0.2-1.2 0.3-0.1 0.4 1 0.3 0.3 0.4 2.2z m4.2-6.7l0.4 0.3 0 0.4-0.4 0.5-0.6 0-0.1-0.8 0.7-0.4z m0.3-1.9l-0.4 0.5-0.6-0.8 0-0.3 0.5-0.3 0.5 0.9z" id="VU" name="Vanuatu"/>
+
+                <path d="M1213.9 598.9l0.5 0.2 0 0.5-1.2 0-0.4 0-0.5-0.3-0.6-0.1-0.1-0.2-0.5-0.3 0.1-0.4 0.9-0.3 0.5 0.1 1.3 0.5 0 0.3z m-4-2.9l0.5 0.7 0 0.7-0.2 0.6-0.4-0.2-1.3 0.2-0.4-0.6-0.9-0.8 0-0.5 0.7 0.1 0.6-0.2 0.9-0.2 0.5 0.2z" id="WS" name="Samoa"/>
+            </g>
+            <g class="map-labels">
+
+    <text x="950" y="505" class="map-label small-label">
+        PALAU
+    </text>
+
+    <text x="972" y="515" class="map-label small-label">
+        GUAM
+    </text>
+
+    <text x="1048" y="510" class="map-label small-label">
+        MICRONESIA
+    </text>
+
+    <text x="1130" y="507" class="map-label small-label">
+        MARSHALL ISLANDS
+    </text>
+
+    <text x="985" y="548" class="map-label png-label">
+        PAPUA NEW GUINEA
+    </text>
+
+    <text x="1092" y="507" class="map-label small-label">
+        NAURU
+    </text>
+
+    <text x="1162" y="552" class="map-label small-label">
+        TUVALU
+    </text>
+
+    <text x="1060" y="583" class="map-label small-label">
+        SOLOMON ISLANDS
+    </text>
+
+    <text x="1108" y="616" class="map-label small-label">
+        VANUATU
+    </text>
+
+    <text x="1162" y="610" class="map-label small-label">
+        FIJI
+    </text>
+
+    <text x="1080" y="650" class="map-label small-label">
+        NEW CALEDONIA
+    </text>
+
+    <text x="1210" y="583" class="map-label small-label">
+        SAMOA
+    </text>
+
+    <text x="1197" y="648" class="map-label small-label">
+        TONGA
+    </text>
+
+    <text x="1222" y="618" class="map-label small-label">
+        AMERICAN SAMOA
+    </text>
+</g>
+        </svg>
+    </div>
+</div>
+            </div>
+        </section>
+        <section class="game-section step-2" id="game">
+    <div class="game-content">
+        <p class="section-label">
+            STEP 2 — SAVE YOUR PACIFIC
+        </p>
+        <h2>
+            You have the power to change the Pacific.
+        </h2>
+        <p class="game-intro-text">
+            Every island has different energy needs and different opportunities
+            to move towards renewable energy.
+        </p>
+
+        <div class="game-rules">
+
+            <div class="rule">
+                <span class="rule-number">01</span>
+                <div>
+                    <h3>Use your credits</h3>
+                    <p>
+                        You have a limited number of energy credits.
+                        Use them wisely — every decision matters.
+                    </p>
+                </div>
+            </div>
+            <div class="rule">
+                <span class="rule-number">02</span>
+                <div>
+                    <h3>Choose where they go</h3>
+                    <p>
+                        Distribute your credits across the Pacific.
+                        You decide which islands receive support.
+                    </p>
+                </div>
+            </div>
+            <div class="rule">
+                <span class="rule-number">03</span>
+                <div>
+                    <h3>Change the region</h3>
+                    <p>
+                        Your choices affect the Pacific as a whole.
+                        There is no single correct solution.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="game-start">
+            <div class="credits-preview">
+                <span class="credits-label">YOUR CREDITS</span>
+                <strong id="credit-count">100</strong>
+            </div>
+            <button class="save-pacific-btn" id="start-game">
+                SAVE YOUR PACIFIC
+                <span>→</span>
+            </button>
+        </div>
+    </div>
+</section>
+<section class="pacific-conclusion">
+    <div class="conclusion-content">
+        <div class="section-label">
+            04 — THE WAY FORWARD
+        </div>
+        <h2>
+            THE PACIFIC<br>
+            CAN TURN A
+            CHALLENGE INTO<br>
+            AN ADVANTAGE.
+        </h2>
+        <div class="conclusion-intro">
+            <p>
+                Climate change is one of the greatest challenges facing
+                Pacific island communities. But the same geography that
+                creates vulnerability can also provide opportunities for
+                renewable energy.
+            </p>
+        </div>
+        <div class="conclusion-grid">
+            <div class="conclusion-card">
+                <span class="conclusion-number">01</span>
+                <h3>SUN → SOLAR</h3>
+                <p>
+                    Many Pacific islands receive strong solar resources,
+                    making solar photovoltaic systems a natural option
+                    for producing electricity locally.
+                </p>
+            </div>
+            <div class="conclusion-card">
+                <span class="conclusion-number">02</span>
+                <h3>WIND → POWER</h3>
+                <p>
+                    Coastal environments can provide useful wind
+                    resources, creating another opportunity to reduce
+                    dependence on imported fossil fuels.
+                </p>
+            </div>
+            <div class="conclusion-card">
+                <span class="conclusion-number">03</span>
+                <h3>OCEAN → ENERGY</h3>
+                <p>
+                    Waves, tides and ocean currents can offer additional
+                    renewable-energy opportunities where local conditions
+                    make them practical.
+                </p>
+            </div>
+            <div class="conclusion-card">
+                <span class="conclusion-number">04</span>
+                <h3>LOCAL → RESILIENT</h3>
+                <p>
+                    Producing more energy locally can reduce reliance on
+                    imported fuels and help island communities build
+                    more resilient energy systems.
+                </p>
+            </div>
+        </div>
+        <div class="conclusion-statement">
+            <div class="statement-line"></div>
+            <p>
+                The goal is not to replace every energy source overnight.
+                It is to use the resources available in the Pacific
+                to create a cleaner and more resilient future.
+            </p>
+            <div class="statement-highlight">
+                <span>THE PACIFIC'S</span>
+                <strong>GEOGRAPHY</strong>
+                <span>CAN BE PART OF THE SOLUTION.</span>
+            </div>
+        </div>
+        <div class="conclusion-end">
+            <span>
+                YOUR PACIFIC — YOUR CHOICES
+            </span>
+            <button
+                class="conclusion-restart"
+                onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+            >
+                EXPLORE AGAIN
+                <span>↗</span>
+            </button>
+        </div>
+    </div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
